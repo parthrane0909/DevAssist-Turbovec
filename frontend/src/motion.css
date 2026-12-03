@@ -1,0 +1,94 @@
+/* ===========================================================================
+   DevAssist reusable motion system.
+   Restrained, purposeful, CSS-first. transform/opacity only. reduced-motion.
+   =========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+  --dur-ambient: 24s;
+}
+
+/* ---- keyframes ---- */
+@keyframes da-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes da-rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes da-pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes da-breathe { 0%,100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+@keyframes da-logo-glow { 0%,100% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.28)); } 50% { filter: drop-shadow(0 0 18px rgba(255,255,255,0.5)); } }
+@keyframes da-ambient-light { from { transform: translate3d(-2%,1%,0); opacity: 0.6; } to { transform: translate3d(2%,-1%,0); opacity: 1; } }
+@keyframes da-blink { 0%,50% { opacity: 1; } 50.01%,100% { opacity: 0; } }
+@keyframes da-spin { to { transform: rotate(360deg); } }
+@keyframes da-shimmer { 0% { background-position: -150% 0; } 100% { background-position: 150% 0; } }
+
+/* ---- entrance ---- */
+.da-enter { animation: da-rise-in var(--dur-slow) var(--ease-out) both; }
+.da-enter-fade { animation: da-fade-in var(--dur) var(--ease-out) both; }
+.da-pop { animation: da-pop-in var(--dur) var(--ease-spring) both; }
+.da-stagger > * { animation: da-rise-in var(--dur-slow) var(--ease-out) both; }
+.da-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.da-stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.da-stagger > *:nth-child(3) { animation-delay: 0.10s; }
+.da-stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.da-stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.da-stagger > *:nth-child(6) { animation-delay: 0.22s; }
+
+/* ---- interaction language (apply to interactive controls) ---- */
+.da-press { transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur) ease, border-color var(--dur) ease, box-shadow var(--dur) ease, color var(--dur) ease, opacity var(--dur) ease; }
+.da-press:not(:disabled):hover { transform: translateY(-2px); }
+.da-press:not(:disabled):active { transform: translateY(0) scale(0.96); }
+.da-press:focus-visible { outline: 2px solid var(--color-accent, #fff); outline-offset: 2px; }
+
+/* reusable button system (preferred); variants; NOT applied when disabled */
+.da-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 9999px; padding: 0.55rem 1rem; font-weight: 500; line-height: 1;
+  background: var(--color-surface, rgba(255,255,255,0.04)); border: 1px solid var(--color-border, rgba(255,255,255,0.1));
+  color: var(--color-ink, #F5F5F5); cursor: pointer;
+  transition: transform 200ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+.da-btn:not(:disabled):hover { transform: translateY(-2px); background: var(--color-surface-hover, rgba(255,255,255,0.075)); border-color: var(--color-border-strong, rgba(255,255,255,0.24)); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+.da-btn:not(:disabled):active { transform: translateY(0) scale(0.96); transition-duration: 110ms; }
+.da-btn:focus-visible { outline: 2px solid rgba(255,255,255,0.5); outline-offset: 2px; }
+.da-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+.da-btn--primary { background: #fff; color: #050505; border-color: transparent; }
+.da-btn--primary:not(:disabled):hover { background: #f1f1f3; }
+.da-btn--icon { padding: 0.55rem; border-radius: 9999px; aspect-ratio: 1; }
+.da-btn--ghost { background: transparent; }
+
+/* icon micro-motion (apply class to the icon inside a button) */
+.da-icon { transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur) ease; }
+.da-btn:not(:disabled):hover .da-icon, .da-press:not(:disabled):hover .da-icon { transform: translateY(-1px); }
+.da-btn:not(:disabled):active .da-icon, .da-press:not(:disabled):active .da-icon { transform: scale(0.92); }
+.da-icon--rotate-plus:hover, .da-btn:not(:disabled):hover .da-icon--rotate-plus { transform: rotate(90deg); }
+.da-icon--send:hover, .da-btn:not(:disabled):hover .da-icon--send { transform: translateX(2px); }
+.da-icon--clip:hover, .da-btn:not(:disabled):hover .da-icon--clip { transform: rotate(-12deg); }
+.da-icon--copy:hover, .da-btn:not(:disabled):hover .da-icon--copy { transform: scale(1.08); }
+.da-icon--retry:hover, .da-btn:not(:disabled):hover .da-icon--retry { transform: rotate(180deg); }
+.da-icon--chevron:hover, .da-btn:not(:disabled):hover .da-icon--chevron { transform: translateX(2px); }
+.da-icon--flip-x { transform: scaleX(-1); }
+.da-collapse-icon { transition: transform var(--dur) var(--ease-out); }
+.da-collapsed .da-collapse-icon { transform: scaleX(-1); }
+
+.da-icon-btn { transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur) ease, color var(--dur) ease, border-color var(--dur) ease; }
+.da-icon-btn:hover { background: var(--color-surface-hover, rgba(255,255,255,0.075)); color: #fff; transform: translateY(-1px); }
+.da-icon-btn:active { transform: scale(0.92); }
+
+/* ---- logo + streaming + spinner ---- */
+.da-logo-glow { animation: da-logo-glow 5s ease-in-out infinite; }
+.da-breathe { animation: da-breathe 5s ease-in-out infinite; }
+.da-streaming-cursor { display: inline-block; width: .5rem; height: 1rem; margin-left: 2px; vertical-align: middle; background: var(--color-accent, #fff); border-radius: 1px; animation: da-blink 1s step-end infinite; }
+.da-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); border-top-color: #fff; animation: da-spin 0.7s linear infinite; }
+.da-shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); background-size: 200% 100%; animation: da-shimmer 1.4s ease-in-out infinite; }
+
+/* disable while loading */
+.da-press[aria-busy="true"], .da-press:disabled { opacity: 0.55; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .da-logo-glow, .da-breathe, .da-streaming-cursor, .da-shimmer, .da-spinner { animation: none !important; }
+  .da-press:hover, .da-press:active, .da-icon-btn:hover, .da-icon-btn:active { transform: none !important; }
+}
